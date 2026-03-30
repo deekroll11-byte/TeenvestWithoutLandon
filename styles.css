@@ -1,0 +1,441 @@
+/* --- CSS Variables: The "Environment" Palette --- */
+:root {
+    --color-fern-green: #587042;
+    --color-sage: #A9B494;
+    --color-cosmic-latte: #FAF7E6;
+    
+    /* The "Spark" and "Alert" Elements */
+    --color-mastery-blue: #3A86FF;
+    --color-wealth-gold: #C8A21C;
+    --color-error-coral: #E76F51;
+
+    /* Typography */
+    --font-heading: 'Inter Tight', sans-serif;
+    --font-body: 'Inter', sans-serif;
+
+    /* Base Measurements */
+    --safe-kerning-heading: -0.02em;
+    --safe-kerning-body: 0;
+    --border-radius: 8px; /* Clean, slightly softened edge for precision */
+
+    /* Scroll Engine Hooks */
+    --scroll: 0;
+}
+
+/* --- Base Setup & Reset --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    /* Hide native cursor for custom magnetic learning-tuner cursor if enabled */
+    /* cursor: none; */ 
+}
+
+/* Custom Cursor Tracker */
+body {
+    background-color: var(--color-cosmic-latte);
+    color: var(--color-fern-green);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    letter-spacing: var(--safe-kerning-body);
+    overflow-x: hidden;
+    scroll-behavior: auto; /* Handled by custom JS loop */
+}
+
+/* Remove default link styles */
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    letter-spacing: var(--safe-kerning-heading);
+    color: var(--color-fern-green);
+    margin-bottom: 0.5em;
+    font-weight: 700;
+}
+
+/* --- Core UI Elements --- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 2rem;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    border-radius: var(--border-radius);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    border: none;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: 0.9rem;
+}
+
+.btn-primary {
+    background-color: var(--color-fern-green);
+    color: var(--color-cosmic-latte);
+}
+
+.btn-primary:hover {
+    background-color: var(--color-mastery-blue);
+    transform: scale(1.02);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--color-cosmic-latte);
+    border: 2px solid var(--color-cosmic-latte);
+}
+
+.btn-secondary:hover {
+    background-color: var(--color-mastery-blue);
+    border-color: var(--color-mastery-blue);
+}
+
+/* --- Navigation --- */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 1.5rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--color-fern-green);
+    color: var(--color-cosmic-latte);
+    z-index: 1000;
+    /* Magnetic Glide reveal properties handled in JS */
+}
+
+.logo-text {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    color: var(--color-cosmic-latte);
+}
+
+.nav-links {
+    display: flex;
+    gap: 2.5rem;
+}
+
+.nav-link {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+}
+
+.nav-link:hover {
+    color: var(--color-mastery-blue);
+}
+
+.nav-cta .btn-primary {
+    padding: 0.6rem 1.4rem;
+    background-color: var(--color-cosmic-latte);
+    color: var(--color-fern-green);
+}
+.nav-cta .btn-primary:hover {
+    background-color: var(--color-mastery-blue);
+    color: var(--color-cosmic-latte);
+}
+
+/* --- Hero Section --- */
+.hero {
+    min-height: 100vh;
+    background-color: var(--color-fern-green);
+    color: var(--color-cosmic-latte);
+    display: flex;
+    align-items: center;
+    padding: 0 5%;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-content {
+    flex: 1;
+    max-width: 50%;
+    z-index: 2;
+    padding-top: 5rem;
+}
+
+.hero-title {
+    color: var(--color-cosmic-latte);
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    line-height: 1.05;
+    margin-bottom: 1.5rem;
+    /* The staggered entrance occurs via script.js analyzing .split-text-target */
+}
+
+/* Style injected by script.js when splitting text */
+.word-span {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+}
+.char-span {
+    display: inline-block;
+    transform: translateY(110%);
+    opacity: 0;
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.8s ease;
+}
+.word-span.is-visible .char-span {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.hero-subtitle {
+    font-size: 1.125rem;
+    max-width: 80%;
+    margin-bottom: 2.5rem;
+    opacity: 0.9;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 1.5rem;
+}
+
+/* --- Hero Unique Media Section --- */
+.hero-media-container {
+    flex: 1;
+    height: 70vh;
+    position: relative;
+    z-index: 1;
+    margin-left: 2rem;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
+    /* Transform bound to --scroll variable by JS */
+    transform: translateY(calc(var(--scroll) * 300px)) scale(calc(1 - (var(--scroll) * 0.1)));
+}
+
+.media-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--color-sage);
+}
+
+.media-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(88, 112, 66, 0.4), rgba(58, 134, 255, 0.2));
+    z-index: 2;
+    mix-blend-mode: multiply;
+}
+
+.hero-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+    position: relative;
+}
+
+.future-3d-placeholder {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px dashed rgba(250, 247, 230, 0.3);
+    margin: 20px;
+    border-radius: 10px;
+}
+
+.placeholder-text {
+    font-family: var(--font-heading);
+    color: rgba(250, 247, 230, 0.6);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.floating-badge {
+    position: absolute;
+    bottom: 2rem;
+    right: -2rem;
+    background-color: var(--color-cosmic-latte);
+    color: var(--color-fern-green);
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    transform: translateX(-50%);
+}
+
+.badge-icon {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    background-color: var(--color-wealth-gold);
+    border-radius: 50%;
+}
+
+/* --- Learning Modules (Skill Hub) --- */
+.learning-modules {
+    padding: 8rem 5%;
+    background-color: var(--color-cosmic-latte);
+}
+
+.section-title {
+    font-size: 3rem;
+    color: var(--color-fern-green);
+    margin-bottom: 4rem;
+}
+
+.magnetic-skill-hub {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2.5rem;
+}
+
+.learning-card {
+    background-color: var(--color-sage);
+    border-radius: var(--border-radius);
+    padding: 2.5rem;
+    position: relative;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+    overflow: hidden;
+    color: var(--color-fern-green);
+    /* Magnetic spot-light interaction will manipulate inner layers via JS */
+}
+
+.learning-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(88, 112, 66, 0.15);
+}
+
+.card-progress {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.progress-bar {
+    flex: 1;
+    height: 6px;
+    background-color: rgba(250, 247, 230, 0.4); /* Muted cosmic latte */
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background-color: var(--color-wealth-gold); /* Success accent */
+    border-radius: 3px;
+    transition: width 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.progress-text {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 0.9rem;
+}
+
+.card-content h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.card-content p {
+    color: rgba(88, 112, 66, 0.85);
+    margin-bottom: 2rem;
+    min-height: 3em;
+}
+
+.card-link {
+    display: inline-block;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--color-fern-green);
+    transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.card-link:hover {
+    color: var(--color-mastery-blue);
+    border-color: var(--color-mastery-blue);
+}
+
+/* Error / Alert Variants */
+.error-state-example {
+    /* Slight tint of coral in bg maybe, or just the progress bar */
+}
+
+.alert-fill {
+    background-color: var(--color-error-coral);
+}
+
+.error-text {
+    color: var(--color-error-coral);
+}
+
+.alert-link {
+    border-bottom-color: var(--color-error-coral);
+    color: var(--color-error-coral);
+}
+
+.alert-link:hover {
+    color: var(--color-fern-green);
+    border-color: var(--color-fern-green);
+}
+
+/* --- Footer --- */
+footer {
+    background-color: var(--color-fern-green);
+    color: var(--color-sage);
+    padding: 4rem 5%;
+    text-align: center;
+}
+
+.footer-logo {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--color-cosmic-latte);
+    margin-bottom: 1rem;
+}
+
+/* --- Custom Cursor Logic (Learning Tuner) --- */
+.custom-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 20px;
+    height: 20px;
+    background-color: var(--color-mastery-blue);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    mix-blend-mode: difference;
+    transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1), height 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity: 0; /* Hidden until mouse moves */
+}
+
+/* When hovering clickable elements */
+body.hovering .custom-cursor {
+    width: 50px;
+    height: 50px;
+    background-color: var(--color-wealth-gold);
+}
