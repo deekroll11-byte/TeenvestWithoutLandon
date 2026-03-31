@@ -44,6 +44,7 @@
             
             <!-- Unique Hero Media Section for Video / Future 3D Objects -->
             <div class="hero-media-container scroll-variable-target">
+                <div class="media-layer-white"></div>
                 <div class="media-wrapper">
                     <div class="media-overlay"></div>
                     <!-- Video Placeholder (Autoplay, Loop, Muted for Background) -->
@@ -56,6 +57,7 @@
                         <span class="placeholder-text">[ Future 3D Object Container ]</span>
                     </div>
                 </div>
+                <canvas id="eraser-canvas" class="eraser-canvas"></canvas>
                 <div class="floating-badge magnetic-element" data-strength="30">
                     <span class="badge-icon"></span> Constant 60fps Learning
                 </div>
@@ -115,7 +117,13 @@
         </footer>
     </div>
 
-    <!-- Local Scripts -->
+    <!-- Trail Effect Overlay -->
+    <canvas id="trail-effect-canvas" style="position:fixed; top:0; left:0; width:100vw; height:100vh; pointer-events:none; z-index:9998;"></canvas>
+
+    <!-- Local Scripts Setup -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="script.js"></script>
+    <script src="pixel-effect.js"></script>
+    <script src="eraser-effect.js"></script>
 </body>
 </html>
